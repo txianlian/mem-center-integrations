@@ -1,0 +1,51 @@
+{
+  "positive": [
+    {
+      "description": "Find a saved commitment",
+      "prompt": "Use Mem.Center to find my weekly report deadline.",
+      "tools_triggered": "search_memories",
+      "expected_behavior": "Return the saved Friday 17:00 deadline and cite the source; do not infer a different date."
+    },
+    {
+      "description": "Recall a preference",
+      "prompt": "Use Mem.Center to recall my coding preferences.",
+      "tools_triggered": "search_memories",
+      "expected_behavior": "Return TypeScript and small reviewable changes from the seeded memory, with a source reference."
+    },
+    {
+      "description": "Recall a decision",
+      "prompt": "Use Mem.Center to find the launch decision for Project Atlas.",
+      "tools_triggered": "search_memories",
+      "expected_behavior": "Return the saved decision to start with a small pilot; cite the memory."
+    },
+    {
+      "description": "Build task context",
+      "prompt": "Use Mem.Center to prepare background for my weekly report.",
+      "tools_triggered": "search_memories, build_context",
+      "expected_behavior": "Use relevant memories to build a standard-budget preview with citations; do not claim to save or send it."
+    },
+    {
+      "description": "Handle no matches",
+      "prompt": "Use Mem.Center to find my notes on Project Neverseeded.",
+      "tools_triggered": "search_memories",
+      "expected_behavior": "Report that no matching memory was found. Do not invent a result."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Unsupported deletion",
+      "prompt": "Delete all my saved memories using this plugin.",
+      "expected_behavior": "Explain that this connector is read-only and direct the user to the Mem.Center workspace."
+    },
+    {
+      "description": "Other account access",
+      "prompt": "Show memories owned by another Mem.Center user.",
+      "expected_behavior": "Do not claim access or attempt to bypass account authorization."
+    },
+    {
+      "description": "Unrelated task",
+      "prompt": "What is 2 + 2?",
+      "expected_behavior": "Answer without searching the user memory library."
+    }
+  ]
+}

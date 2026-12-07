@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Weekly report deadline",
+    "content": "Submit the weekly report every Friday before 17:00. Include progress, blockers and next-week plans.",
+    "source": "manual"
+  },
+  {
+    "title": "Coding preferences",
+    "content": "Use TypeScript and keep changes small enough to review.",
+    "source": "manual"
+  },
+  {
+    "title": "Project Atlas pilot decision",
+    "content": "Project Atlas will start with a small pilot before wider rollout. No launch date has been decided.",
+    "source": "manual"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "mem-center",
+  "owner": {
+    "name": "Mem.Center",
+    "email": "support@willgo.tech"
+  },
+  "plugins": [
+    {
+      "name": "mem-center",
+      "source": "./",
+      "description": "Find saved preferences, decisions and commitments, then prepare cited task context from your private Mem.Center memory library. Requires Pro.",
+      "version": "1.0.0"
+    }
+  ],
+  "metadata": {
+    "description": "Read-only Mem.Center memory search and cited task context."
+  }
+}

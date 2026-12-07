@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mem-center": {
+      "serverUrl": "https://mem.center/mcp"
+    }
+  }
+}

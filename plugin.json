@@ -1,0 +1,108 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mem-center",
+  "version": "1.0.0",
+  "description": "Find saved preferences, decisions and commitments, then prepare cited task context from your private Mem.Center memory library. Requires Pro.",
+  "author": {
+    "name": "Mem.Center",
+    "email": "support@willgo.tech",
+    "url": "https://mem.center"
+  },
+  "homepage": "https://mem.center/developers/mcp",
+  "repository": "https://github.com/txianlian/mem-center-integrations",
+  "keywords": [
+    "memory",
+    "context",
+    "productivity",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mem.Center",
+        "shortDescription": "Recall saved memories across AI tools",
+        "longDescription": "Search your saved Mem.Center memories and prepare cited context for a task. Recall preferences, decisions and commitments with read-only access. Requires an active Mem.Center Pro membership and OAuth authorization. Does not automatically import or sync chats.",
+        "developerName": "Mem.Center",
+        "category": "Productivity",
+        "capabilities": [
+          "Search saved memories",
+          "Recall decisions and preferences",
+          "Prepare cited task context"
+        ],
+        "websiteURL": "https://mem.center",
+        "supportURL": "https://mem.center/developers/mcp#troubleshoot",
+        "privacyPolicyURL": "https://mem.center/developers/mcp/privacy",
+        "termsOfServiceURL": "https://mem.center/developers/mcp/terms",
+        "defaultPrompt": [
+          "Use Mem.Center to find my saved weekly report deadline.",
+          "Use Mem.Center to recall my coding preferences.",
+          "Use Mem.Center to prepare cited background for my weekly report."
+        ],
+        "brandColor": "#195A43",
+        "brandColorDark": "#B9D9C6",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a saved commitment",
+              "prompt": "Use Mem.Center to find my weekly report deadline.",
+              "tools_triggered": "search_memories",
+              "expected_behavior": "Return the saved Friday 17:00 deadline and cite the source; do not infer a different date."
+            },
+            {
+              "description": "Recall a preference",
+              "prompt": "Use Mem.Center to recall my coding preferences.",
+              "tools_triggered": "search_memories",
+              "expected_behavior": "Return TypeScript and small reviewable changes from the seeded memory, with a source reference."
+            },
+            {
+              "description": "Recall a decision",
+              "prompt": "Use Mem.Center to find the launch decision for Project Atlas.",
+              "tools_triggered": "search_memories",
+              "expected_behavior": "Return the saved decision to start with a small pilot; cite the memory."
+            },
+            {
+              "description": "Build task context",
+              "prompt": "Use Mem.Center to prepare background for my weekly report.",
+              "tools_triggered": "search_memories, build_context",
+              "expected_behavior": "Use relevant memories to build a standard-budget preview with citations; do not claim to save or send it."
+            },
+            {
+              "description": "Handle no matches",
+              "prompt": "Use Mem.Center to find my notes on Project Neverseeded.",
+              "tools_triggered": "search_memories",
+              "expected_behavior": "Report that no matching memory was found. Do not invent a result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported deletion",
+              "prompt": "Delete all my saved memories using this plugin.",
+              "expected_behavior": "Explain that this connector is read-only and direct the user to the Mem.Center workspace."
+            },
+            {
+              "description": "Other account access",
+              "prompt": "Show memories owned by another Mem.Center user.",
+              "expected_behavior": "Do not claim access or attempt to bypass account authorization."
+            },
+            {
+              "description": "Unrelated task",
+              "prompt": "What is 2 + 2?",
+              "expected_behavior": "Answer without searching the user memory library."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No transactions are performed by the MCP tools. An existing Mem.Center Pro membership is required."
+      },
+      "publication": {
+        "release_notes": "Initial read-only memory search and cited context workflow. Hosted OAuth MCP; no local server, hooks or chat synchronization."
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mem-center",
+  "version": "1.0.0",
+  "description": "Find saved preferences, decisions and commitments, then prepare cited task context from your private Mem.Center memory library. Requires Pro.",
+  "author": {
+    "name": "Mem.Center",
+    "email": "support@willgo.tech",
+    "url": "https://mem.center"
+  },
+  "homepage": "https://mem.center/developers/mcp",
+  "repository": "https://github.com/txianlian/mem-center-integrations",
+  "keywords": [
+    "memory",
+    "context",
+    "productivity",
+    "mcp"
+  ],
+  "displayName": "Mem.Center",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "Use Mem.Center to find my saved weekly report deadline.",
+    "Use Mem.Center to recall my coding preferences.",
+    "Use Mem.Center to prepare cited background for my weekly report."
+  ]
+}

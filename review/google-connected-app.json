@@ -1,0 +1,20 @@
+{
+  "name": "Mem.Center",
+  "description": "Recall saved preferences, decisions and commitments, and prepare cited task context from your Mem.Center memory library. Active Pro membership required.",
+  "capabilities": [
+    "Find saved preferences and commitments",
+    "Recall project decisions with source references",
+    "Build cited context for a task"
+  ],
+  "examplePrompts": [
+    "@Mem.Center find my saved weekly report deadline",
+    "@Mem.Center prepare background for my weekly report",
+    "Recall my coding preferences using Mem.Center"
+  ],
+  "websiteUrl": "https://mem.center",
+  "privacyPolicyUrl": "https://mem.center/developers/mcp/privacy",
+  "termsOfServiceUrl": "https://mem.center/developers/mcp/terms",
+  "mcpServerUrl": "https://mem.center/mcp",
+  "authentication": "User-delegated Authorization Code, PKCE, DCR",
+  "scope": "memories:read"
+}

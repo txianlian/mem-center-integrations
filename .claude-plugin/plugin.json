@@ -1,0 +1,19 @@
+{
+  "name": "mem-center",
+  "version": "1.0.0",
+  "description": "Find saved preferences, decisions and commitments, then prepare cited task context from your private Mem.Center memory library. Requires Pro.",
+  "author": {
+    "name": "Mem.Center",
+    "email": "support@willgo.tech",
+    "url": "https://mem.center"
+  },
+  "homepage": "https://mem.center/developers/mcp",
+  "repository": "https://github.com/txianlian/mem-center-integrations",
+  "keywords": [
+    "memory",
+    "context",
+    "productivity",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://mem.center/developers/mcp/privacy"
+}
