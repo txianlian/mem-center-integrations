@@ -46,15 +46,15 @@ Sources: https://developers.openai.com/plugins/build/plugins and https://develop
 gemini extensions install https://github.com/txianlian/mem-center-integrations
 ```
 
-Restart Gemini CLI; run `/mcp auth mem-center`, then `/mcp list` and test the tools. This root gemini-extension.json configures Streamable HTTP through the Gemini CLI-specific `httpUrl` field. Do not reuse Antigravity's serverUrl field here.
+Restart Gemini CLI; run `/mcp auth mem-center`, then `/mcp list` and test the tools. This root gemini-extension.json configures Streamable HTTP using `type: "http"` and `url`. Antigravity uses a separate serverUrl format.
 
 Source: https://geminicli.com/docs/extensions/reference/
 
 ## Gemini Apps (web/mobile)
 
-In Gemini web settings, open Connected Apps and add a custom connected app with the MCP URL. Complete Mem.Center OAuth and enable it for a test prompt. This is separate from installing the Gemini CLI extension. The current personal-account rollout requires age 18+, US availability, English, and Keep Activity enabled; work/school accounts are not currently eligible for this custom-app path. Do not change account region or bypass availability controls.
+In Gemini web settings, open Personal intelligence → Connected Apps (https://gemini.google.com/customize/connectors) and add a custom connected app with the MCP URL. Complete Mem.Center OAuth and enable it for a test prompt. This is separate from installing the Gemini CLI extension. The current personal-account rollout requires age 18+, US availability, English, and Keep Activity enabled; work/school accounts are not currently eligible for this custom-app path. Do not change account region or bypass availability controls.
 
-Public consumer distribution uses https://connected.google.com/ and requires developer access, domain verification, test access and review. `review/google-connected-app.json` contains form values, not an importable manifest.
+Public consumer distribution uses https://connected.google.com/console and requires developer access, domain verification, test access and review. `review/google-connected-app.json` contains form values, not an importable manifest.
 
 Sources: https://support.google.com/gemini/answer/17209137 and https://developers.google.com/connected-apps/gpc/perform-the-steps
 

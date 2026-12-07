@@ -1,6 +1,6 @@
 {
   "name": "mem-center",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find saved preferences, decisions and commitments, then prepare cited task context from your private Mem.Center memory library. Requires Pro.",
   "author": {
     "name": "Mem.Center",
